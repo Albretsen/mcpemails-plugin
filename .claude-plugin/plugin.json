@@ -1,7 +1,7 @@
 {
   "name": "mcpemails-inbox",
   "displayName": "MCPEmails Inbox",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Triage, draft, clean up and follow up on email from Claude across Gmail, Outlook, iCloud, Yahoo, Fastmail and any IMAP mailbox, through the MCPEmails connector. Every send and delete waits for your confirmation.",
   "author": {
     "name": "Albretsen AS",
@@ -10,7 +10,16 @@
   "homepage": "https://mcpemails.com/docs/claude",
   "repository": "https://github.com/Albretsen/mcpemails-plugin",
   "license": "MIT",
-  "keywords": ["email", "inbox", "gmail", "outlook", "imap", "triage", "drafts", "mcp"],
+  "keywords": [
+    "email",
+    "inbox",
+    "gmail",
+    "outlook",
+    "imap",
+    "triage",
+    "drafts",
+    "mcp"
+  ],
   "icon": "./assets/icon.png",
   "documentationUrl": "https://mcpemails.com/docs",
   "supportUrl": "https://mcpemails.com/help",

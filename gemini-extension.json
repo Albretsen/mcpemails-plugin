@@ -1,0 +1,11 @@
+{
+  "name": "mcpemails",
+  "version": "1.1.0",
+  "description": "Email for Gemini CLI: read, search, draft, send and organize Gmail, Outlook / Microsoft 365 or any IMAP mailbox through MCPEmails. Signs in with OAuth.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "mcpemails": {
+      "httpUrl": "https://mcpemails.com/api/mcp"
+    }
+  }
+}

@@ -1,7 +1,7 @@
 {
   "name": "mcpemails-inbox",
   "displayName": "MCPEmails Inbox",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Triage, draft, clean up and follow up on email from Cursor across Gmail, Outlook, iCloud, Yahoo, Fastmail and any IMAP mailbox, through the MCPEmails connector. Every send and delete waits for your confirmation.",
   "author": {
     "name": "Albretsen AS",
@@ -10,6 +10,22 @@
   "homepage": "https://mcpemails.com/docs/cursor",
   "repository": "https://github.com/Albretsen/mcpemails-plugin",
   "license": "MIT",
-  "keywords": ["email", "inbox", "gmail", "outlook", "imap", "triage", "drafts", "mcp"],
-  "logo": "assets/icon.png"
+  "keywords": [
+    "email",
+    "inbox",
+    "gmail",
+    "outlook",
+    "imap",
+    "triage",
+    "drafts",
+    "mcp"
+  ],
+  "logo": "assets/icon.png",
+  "category": "integrations",
+  "tags": [
+    "email",
+    "mcp"
+  ],
+  "skills": "./skills",
+  "mcpServers": "./mcp.json"
 }

@@ -1,12 +1,12 @@
 # MCPEmails plugin
 
-Work through your email from Claude or Cursor: triage what came in, draft replies in your own voice, clean up by sender, chase threads that went quiet, and get a morning brief across every mailbox you have connected. The plugin pairs the [MCPEmails](https://mcpemails.com) connector with six skills that tell the assistant how to use the connector's tools carefully.
+Work through your email from Claude, Cursor, Gemini CLI, Google Antigravity or Grok Build: triage what came in, draft replies in your own voice, clean up by sender, chase threads that went quiet, and get a morning brief across every mailbox you have connected. The plugin pairs the [MCPEmails](https://mcpemails.com) connector with six skills that tell the assistant how to use the connector's tools carefully.
 
 MCPEmails connects Gmail and Google Workspace, Outlook.com and Microsoft 365, iCloud, Yahoo, Fastmail, Zoho, Yandex and any IMAP/SMTP mailbox, including mail on your own domain. One connector, every mailbox, and the same inbox works in every MCP client.
 
 ## What is in the plugin
 
-- `.mcp.json` (Claude) and `mcp.json` (Cursor): one remote MCP server, `https://mcpemails.com/api/mcp`. You sign in with OAuth in the browser the first time it is used. No API key or secret is stored in this plugin.
+- `.mcp.json` (Claude, Grok Build), `mcp.json` (Cursor), `gemini-extension.json` (Gemini CLI) and `mcp_config.json` (Antigravity): one remote MCP server, `https://mcpemails.com/api/mcp`. You sign in with OAuth in the browser the first time it is used. No API key or secret is stored in this plugin.
 - `skills/`: six skills, loaded by the assistant when a request fits.
 
 | Skill | What it does |
@@ -28,7 +28,7 @@ The plugin has no hooks, no scripts, no local executables and no build step. It 
    /plugin install mcpemails-inbox --marketplace Albretsen/mcpemails-plugin
    ```
 
-   In Cursor: Marketplace, MCPEmails. Then, in Claude, open its Connectors tab and connect MCPEmails; in Cursor, approve the `mcpemails` MCP server when prompted. A browser window opens for the OAuth sign-in to mcpemails.com.
+   In Gemini CLI: `gemini extensions install https://github.com/Albretsen/mcpemails-plugin`. In Antigravity: `agy plugin install https://github.com/Albretsen/mcpemails-plugin`. Then, in Claude, open its Connectors tab and connect MCPEmails; in Cursor, approve the `mcpemails` MCP server when prompted. A browser window opens for the OAuth sign-in to mcpemails.com.
 2. If you have no mailbox connected yet, ask "help me connect my iCloud mail" (or any provider). The `connect-help` skill walks you through it, or go to [mcpemails.com/connect](https://mcpemails.com/connect).
 3. Ask for what you need in plain words: "triage my inbox", "draft a reply to Maria", "what came in overnight?", "archive everything from that newsletter", "who have I not heard back from?".
 
