@@ -1,12 +1,9 @@
 # Changelog
 
-## 1.1.0 - 2026-12-07
+## 2.0.0 - 2026-12-26
 
-- Gemini CLI extension (`gemini-extension.json`, `GEMINI.md`).
-- Google Antigravity plugin manifest (`.antigravity-plugin/plugin.json`, `mcp_config.json`).
-- Grok Build plugin manifest (`.grok-plugin/plugin.json`).
-- Cursor manifest now names its skills and MCP config.
+- The plugin now uses the MCPEmails Mailboxes connector at `https://inbox.mcpemails.com/mcp`.
+- Mailboxes are connected by signing in on the provider's own page: Microsoft, Fastmail or Zoho.
+- All six skills are rewritten for the tools of this connector.
 
-## 1.0.0 - 2026-11-11
-
-- First release for Claude and Cursor: the MCPEmails connector and six skills.
+Versions 1.0.0 and 1.1.0 used a different connector. Their history is on the `main` branch.

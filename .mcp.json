@@ -1,8 +1,8 @@
 {
   "mcpServers": {
-    "mcpemails": {
+    "mcpemails-mailboxes": {
       "type": "http",
-      "url": "https://mcpemails.com/api/mcp"
+      "url": "https://inbox.mcpemails.com/mcp"
     }
   }
 }

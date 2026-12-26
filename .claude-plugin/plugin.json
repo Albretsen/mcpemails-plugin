@@ -1,28 +1,28 @@
 {
   "name": "mcpemails-inbox",
   "displayName": "MCPEmails Inbox",
-  "version": "1.1.0",
-  "description": "Triage, draft, clean up and follow up on email from Claude across Gmail, Outlook, iCloud, Yahoo, Fastmail and any IMAP mailbox, through the MCPEmails connector. Every send and delete waits for your confirmation.",
+  "version": "2.0.0",
+  "description": "Six skills and the MCPEmails Mailboxes connector for triage, reply drafts, a daily brief, cleanup and follow-ups in the Microsoft, Fastmail and Zoho mailboxes you sign in to. With your permission it can also send email and delete messages.",
   "author": {
     "name": "Albretsen AS",
-    "url": "https://mcpemails.com"
+    "url": "https://inbox.mcpemails.com"
   },
-  "homepage": "https://mcpemails.com/docs/claude",
+  "homepage": "https://inbox.mcpemails.com",
   "repository": "https://github.com/Albretsen/mcpemails-plugin",
   "license": "MIT",
   "keywords": [
     "email",
     "inbox",
-    "gmail",
     "outlook",
-    "imap",
+    "microsoft-365",
+    "fastmail",
+    "zoho",
     "triage",
     "drafts",
     "mcp"
   ],
-  "icon": "./assets/icon.png",
-  "documentationUrl": "https://mcpemails.com/docs",
-  "supportUrl": "https://mcpemails.com/help",
-  "privacyPolicyUrl": "https://mcpemails.com/privacy",
-  "termsOfServiceUrl": "https://mcpemails.com/terms"
+  "documentationUrl": "https://inbox.mcpemails.com/docs",
+  "supportUrl": "https://inbox.mcpemails.com/support",
+  "privacyPolicyUrl": "https://inbox.mcpemails.com/privacy",
+  "termsOfServiceUrl": "https://inbox.mcpemails.com/terms"
 }
