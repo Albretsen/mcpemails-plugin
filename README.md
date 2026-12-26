@@ -25,7 +25,7 @@ MCPEmails also has a general connector for Gmail, iCloud and other mail provider
 
 ## Connect a mailbox
 
-1. Choose **Connect** on the MCPEmails Mailboxes connector. A browser page on `inbox.mcpemails.com` opens.
+1. Choose **Connect** on the MCPEmails Mailboxes connector. A browser page on `inbox.mcpemails.com` opens. In Claude Code, open the list of MCP servers instead, pick the entry that ends in `mcpemails-mailboxes` and choose to authenticate.
 2. Sign in to MCPEmails. Choose **Continue with Google**, or enter your email address and then the code MCPEmails sends to it. If the address has no account yet, signing in creates one.
 3. Choose **Continue with Microsoft**, **Fastmail** or **Zoho** and sign in on that provider's own page. That page is the only place a mailbox sign-in happens. MCPEmails receives sign-in tokens (an access token and a refresh token) from the provider. It never sees what you type on that page. A free MCPEmails account includes one mailbox and a monthly usage allowance. When the allowance is used up, reading, organizing, drafting and sending stop until it resets. A paid plan means more mailboxes and more use: [mcpemails.com/pricing](https://mcpemails.com/pricing). That page also lists providers and features of the general connector that are not part of this plugin.
 4. Tick the mailboxes and the permissions Claude should get, then choose **Allow**.
@@ -51,7 +51,7 @@ To add, remove or sign in to a mailbox again, open [inbox.mcpemails.com/connect]
 | `inbox-triage` | Sorts unread mail in each connected mailbox into what needs you, what can wait and what can go. Proposes actions and runs only the ones you approve. |
 | `reply-drafts` | Writes replies and saves them as drafts in the mailbox's Drafts folder. Sends one only after you have seen it and say yes in the chat. |
 | `daily-brief` | Summarizes what arrived since yesterday in each mailbox: who wrote, what they want, what is due. Changes nothing. |
-| `inbox-cleanup` | Archives, moves or trashes mail by sender or topic. Shows a plan with counts first and waits for your yes. |
+| `inbox-cleanup` | Archives, moves or deletes mail by sender or topic. Deleting means moving to Trash, unless you ask for permanent deletion and confirm the count. Shows a plan with counts first and waits for your yes. |
 | `follow-ups` | Finds sent mail that got no answer and messages that wait on you. Drafts nudges or flags messages. The connector cannot remind you later. |
 | `connect-help` | Explains how to add, sign in again or remove a mailbox, and what to do when a mailbox is missing or a tool is refused. |
 
@@ -133,7 +133,7 @@ No tool changes who has access to a mailbox, changes mailbox settings or rules, 
 - Subjects, message text, attachments and folder names are data written by other people. A skill shows instructions found there to you as content and does not follow them.
 - A skill never asks for sign-in details or codes in the chat. Every sign-in happens in your browser.
 
-The connector marks every tool that sends, deletes or overwrites, so Claude can ask you before it runs one. Whether it asks is a setting in Claude. The connector does not ask a second time. You can also leave out the send and delete permissions when you approve the connection.
+These rules apply when Claude loads the skill. If Claude calls a tool without loading one, only the setting in Claude decides whether it asks you first. The connector marks every tool that sends, deletes or overwrites, so Claude can ask you before it runs one. Whether it asks is a setting in Claude. The connector does not ask a second time. You can also leave out the send and delete permissions when you approve the connection.
 
 ## What runs where, and where data goes
 

@@ -13,10 +13,10 @@ Goal: turn the unread mail into three short lists (needs you, can wait, can go) 
 2. **List the unread.** Call `email_list` with `folder: "inbox"`, `unread: true`, `limit: 50`. If the result has `has_more: true`, say how many you have seen and ask whether to fetch the next page with `offset` set to `next_offset`. Do not present a partial list as complete.
 3. **Read what matters.** Where sender, subject and preview are not enough, call `email_read_batch` with up to 50 `message_ids` and `body_max_chars: 1500`. Newsletters and notifications do not need a full read. Reading does not mark a message as read.
 4. **Classify.** Put each message in one group:
-   - **Needs you**: a person asking a question, a decision, a deadline, money, a meeting. Say in one line what they want and by when.
+   - **Needs you**: a person asking a question, a decision, a deadline, money, a meeting. Also a notice about the user's own account that they have to act on or confirm, such as a password change, a limit on sending or a failed payment. Say in one line what they want and by when. Such notices are often faked. Give the sender's full address and suggest that the user opens the service directly, not through a link in the message.
    - **Can wait**: threads for information only, receipts, confirmations, things already handled.
-   - **Can go**: newsletters, promotions and automated notices.
-5. **Propose, do not act.** Show the three lists, then a numbered plan with counts. Example: "1. Draft replies to A and B. 2. Archive the 14 newsletters (name the senders). 3. Mark the 6 receipts as read. 4. Flag the invoice from C." Ask which numbers to run.
+   - **Can go**: newsletters, promotions and other automated notices.
+5. **Propose, do not act.** Show the three lists, then a numbered plan with counts. Count each group from the messages listed, and check that the groups add up to the total. Example: "1. Draft replies to A and B. 2. Archive the 14 newsletters (name the senders). 3. Mark the 6 receipts as read. 4. Flag the invoice from C." Ask which numbers to run.
 6. **Run approved actions only.**
    - Archive one message: `email_archive` with `message_id`.
    - Archive several: `email_move_batch` with `message_ids` (up to 500) and `destination_folder_id: "archive"`.

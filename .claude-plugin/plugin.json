@@ -1,7 +1,7 @@
 {
   "name": "mcpemails-inbox",
   "displayName": "MCPEmails Inbox",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Six skills and the MCPEmails Mailboxes connector for triage, reply drafts, a daily brief, cleanup and follow-ups in the Microsoft, Fastmail and Zoho mailboxes you sign in to. With your permission it can also send email and delete messages.",
   "author": {
     "name": "Albretsen AS",

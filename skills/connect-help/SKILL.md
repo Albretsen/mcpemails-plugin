@@ -25,7 +25,7 @@ Other providers are not supported by this connector. If the user asks for one, s
 
 ## Connect the first time
 
-1. In Claude, choose **Connect** on the MCPEmails Mailboxes connector. A browser page on inbox.mcpemails.com opens.
+1. In Claude, choose **Connect** on the MCPEmails Mailboxes connector. A browser page on inbox.mcpemails.com opens. In Claude Code, open the list of MCP servers instead, pick the entry that ends in `mcpemails-mailboxes` and choose to authenticate. The same page opens.
 2. Sign in to MCPEmails: **Continue with Google**, or enter an email address and then the code sent to it. If the address has no account yet, signing in creates one.
 3. Choose **Continue with Microsoft**, **Fastmail** or **Zoho** and sign in on that provider's page. A free MCPEmails account includes one mailbox and a monthly usage allowance. When the allowance is used up, reading, organizing, drafting and sending stop until it resets. Paid plans include more: https://mcpemails.com/pricing
 4. Tick the mailboxes and permissions, then choose **Allow**.
@@ -41,7 +41,7 @@ Permissions: Read mail is always included. Manage drafts, Organize mail and Send
 ## A mailbox is missing in Claude
 
 - It was added after the connection was approved, or it was not ticked. Connect Claude again and tick it (step 2 above).
-- It needs a new sign-in. Such a mailbox cannot be ticked until the user has signed in to it again.
+- It needs a new sign-in. Such a mailbox cannot be ticked until the user has signed in to it again. So sign in to it at https://inbox.mcpemails.com/connect first, then connect Claude again and tick it. A mailbox that was already ticked and only needs a new sign-in is still in the `inbox_list` result, with a status that says so. For that one the next section is enough.
 - It was connected with an app password in MCPEmails' general connector. Only a mailbox connected by sign-in on the provider's own page is available here. For Fastmail and Zoho, signing in at https://inbox.mcpemails.com/connect shows a button to switch the mailbox to sign-in on the provider's page.
 
 ## A tool says the mailbox needs to be signed in again
