@@ -2,6 +2,8 @@
 
 Work through your email from Claude, Cursor, Gemini CLI, Google Antigravity or Grok Build: triage what came in, draft replies in your own voice, clean up by sender, chase threads that went quiet, and get a morning brief across every mailbox you have connected. The plugin pairs the [MCPEmails](https://mcpemails.com) connector with six skills that tell the assistant how to use the connector's tools carefully.
 
+This is the general plugin, for all mail providers. The version made for the Claude directory is on the [`claude-directory`](https://github.com/Albretsen/mcpemails-plugin/tree/claude-directory) branch. It uses a different connector, MCPEmails Mailboxes, where every mailbox is connected by signing in on Microsoft's, Fastmail's or Zoho's own page.
+
 MCPEmails connects Gmail and Google Workspace, Outlook.com and Microsoft 365, iCloud, Yahoo, Fastmail, Zoho, Yandex and any IMAP/SMTP mailbox, including mail on your own domain. One connector, every mailbox, and the same inbox works in every MCP client.
 
 ## What is in the plugin
@@ -22,7 +24,7 @@ The plugin has no hooks, no scripts, no local executables and no build step. It 
 
 ## How to use it
 
-1. Install the plugin. From the Claude plugin directory: Customize, Plugins, search for MCPEmails. In Claude Code you can also install straight from this repository:
+1. Install the plugin. In Claude Code, install it straight from this repository:
 
    ```
    /plugin install mcpemails-inbox --marketplace Albretsen/mcpemails-plugin
