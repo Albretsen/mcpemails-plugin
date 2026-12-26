@@ -27,7 +27,7 @@ Other providers are not supported by this connector. If the user asks for one, s
 
 1. In Claude, choose **Connect** on the MCPEmails Mailboxes connector. A browser page on inbox.mcpemails.com opens.
 2. Sign in to MCPEmails: **Continue with Google**, or enter an email address and then the code sent to it. If the address has no account yet, signing in creates one.
-3. Choose **Continue with Microsoft**, **Fastmail** or **Zoho** and sign in on that provider's page. A free MCPEmails account includes one mailbox and a monthly usage allowance. When the allowance is used up, the tools stop until it resets. Paid plans include more: https://mcpemails.com/pricing
+3. Choose **Continue with Microsoft**, **Fastmail** or **Zoho** and sign in on that provider's page. A free MCPEmails account includes one mailbox and a monthly usage allowance. When the allowance is used up, reading, organizing, drafting and sending stop until it resets. Paid plans include more: https://mcpemails.com/pricing
 4. Tick the mailboxes and permissions, then choose **Allow**.
 
 Permissions: Read mail is always included. Manage drafts, Organize mail and Send mail start ticked and can be left out. Delete mail starts unticked.
@@ -35,14 +35,14 @@ Permissions: Read mail is always included. Manage drafts, Organize mail and Send
 ## Add another mailbox
 
 1. Open https://inbox.mcpemails.com/connect, choose the provider and sign in on its page. A free MCPEmails account includes one mailbox, so a second one is refused there (see Other cases).
-2. Connect Claude again and tick the new mailbox. A connection reaches only the mailboxes ticked when it was approved. To connect again: on the same page, choose **Disconnect** next to **claude.ai** under **Apps with access**, then choose **Connect** on the connector in Claude.
+2. Connect Claude again and tick the new mailbox. A connection reaches only the mailboxes ticked when it was approved. To connect again: on the same page, choose **Disconnect** next to Claude's entry (**claude.ai**) under **Apps with access**, then choose **Connect** on the connector in Claude.
 3. Call `inbox_list` to check that the mailbox is there.
 
 ## A mailbox is missing in Claude
 
 - It was added after the connection was approved, or it was not ticked. Connect Claude again and tick it (step 2 above).
 - It needs a new sign-in. Such a mailbox cannot be ticked until the user has signed in to it again.
-- It was connected through MCPEmails' general connector, a separate product for more mail providers that has other ways to connect a mailbox. Only a mailbox connected by sign-in on the provider's own page is available here. For Fastmail and Zoho, signing in at https://inbox.mcpemails.com/connect shows a button to switch the mailbox to sign-in on the provider's page.
+- It was connected with an app password in MCPEmails' general connector. Only a mailbox connected by sign-in on the provider's own page is available here. For Fastmail and Zoho, signing in at https://inbox.mcpemails.com/connect shows a button to switch the mailbox to sign-in on the provider's page.
 
 ## A tool says the mailbox needs to be signed in again
 
@@ -74,7 +74,7 @@ Zoho must allow mail access from other apps for the mailbox. Zoho's free plan do
 ## Remove a mailbox or end access
 
 - **Remove a mailbox.** Open https://inbox.mcpemails.com/connect, choose **Remove** next to the mailbox and confirm. This removes the mailbox from the user's whole MCPEmails account, for everyone who shares the account and every app that uses it there, not only from this connector. Emails scheduled to be sent from it are cancelled. Nothing in the mailbox itself changes. Tell the user this before they do it.
-- **End only Claude's access.** On the same page, choose **Disconnect** next to **claude.ai** under **Apps with access**. The mailboxes stay connected.
+- **End only Claude's access.** On the same page, choose **Disconnect** next to Claude's entry (**claude.ai**) under **Apps with access**. The mailboxes stay connected.
 - **Revoke at the provider.** The user can remove MCPEmails in their Microsoft, Fastmail or Zoho account settings. The documentation says where.
 
 ## Other cases

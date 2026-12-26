@@ -21,13 +21,13 @@ The plugin runs no code. It has no hooks, scripts or executables.
 
 Other mail providers are not supported by this connector.
 
-MCPEmails also has a general connector for more mail providers, with other ways to connect a mailbox. It is a separate product and is not part of this plugin. Mailboxes connected to it in other ways are not available here.
+MCPEmails also has a general connector for Gmail, iCloud and other mail providers. There, many mailboxes are connected with an app password entered on MCPEmails' own page. This plugin does not use that connector and never asks for a mailbox password. Both use the same MCPEmails account. A mailbox connected with a password is not available here, but it counts toward the number of mailboxes your account includes. A mailbox connected there by signing in on Microsoft's, Fastmail's or Zoho's own page can be ticked here too.
 
 ## Connect a mailbox
 
 1. Choose **Connect** on the MCPEmails Mailboxes connector. A browser page on `inbox.mcpemails.com` opens.
 2. Sign in to MCPEmails. Choose **Continue with Google**, or enter your email address and then the code MCPEmails sends to it. If the address has no account yet, signing in creates one.
-3. Choose **Continue with Microsoft**, **Fastmail** or **Zoho** and sign in on that provider's own page. That page is the only place a mailbox sign-in happens. MCPEmails receives sign-in tokens (an access token and a refresh token) from the provider. It never sees what you type on that page. A free MCPEmails account includes one mailbox and a monthly usage allowance. When the allowance is used up, the tools stop until it resets. Paid plans include more: [mcpemails.com/pricing](https://mcpemails.com/pricing).
+3. Choose **Continue with Microsoft**, **Fastmail** or **Zoho** and sign in on that provider's own page. That page is the only place a mailbox sign-in happens. MCPEmails receives sign-in tokens (an access token and a refresh token) from the provider. It never sees what you type on that page. A free MCPEmails account includes one mailbox and a monthly usage allowance. When the allowance is used up, reading, organizing, drafting and sending stop until it resets. A paid plan means more mailboxes and more use: [mcpemails.com/pricing](https://mcpemails.com/pricing). That page also lists providers and features of the general connector that are not part of this plugin.
 4. Tick the mailboxes and the permissions Claude should get, then choose **Allow**.
 
 There are five permissions:
@@ -42,7 +42,7 @@ There are five permissions:
 
 Claude sees every tool in its list. A call to a tool whose permission was left out is refused and nothing is done. A connection reaches only the mailboxes ticked when it was approved.
 
-To add, remove or sign in to a mailbox again, open [inbox.mcpemails.com/connect](https://inbox.mcpemails.com/connect). You can also ask Claude "help me connect my mailbox", which loads the `connect-help` skill.
+To add, remove or sign in to a mailbox again, open [inbox.mcpemails.com/connect](https://inbox.mcpemails.com/connect). Removing a mailbox there removes it from your whole MCPEmails account, for every app and person that uses it, and cancels emails scheduled to be sent from it. To end only Claude's access, choose **Disconnect** next to Claude's entry (**claude.ai**) under **Apps with access**. You can also ask Claude "help me connect my mailbox", which loads the `connect-help` skill.
 
 ## Skills
 
@@ -125,7 +125,7 @@ No tool changes who has access to a mailbox, changes mailbox settings or rules, 
 
 ## Safety rules the skills follow
 
-- Nothing is sent or deleted without your explicit yes in the chat. A skill sends an email only after you have seen its recipients, subject and text and said yes to that send.
+- Nothing is sent or deleted without your explicit yes in the chat. A skill sends an email only after you have seen its To, Cc and Bcc, its subject and its text and said yes to that send.
 - A reply request ends in a saved draft, not a sent email, unless you ask for a send.
 - Bulk moves are planned first, with counts and the destination, and run only after you approve the plan.
 - Deleting messages means moving them to Trash. A skill deletes messages permanently only when you ask for it and confirm the count. A deleted draft or folder cannot be restored by this connector, so a skill deletes one only when you ask for it.
