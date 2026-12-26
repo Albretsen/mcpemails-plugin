@@ -8,7 +8,8 @@
     "url": "https://inbox.mcpemails.com"
   },
   "homepage": "https://inbox.mcpemails.com",
-  "repository": "https://github.com/Albretsen/mcpemails-plugin",
+  "repository": "https://github.com/Albretsen/mcpemails-plugin/tree/claude-directory",
+  "icon": "./.claude-plugin/icon.png",
   "license": "MIT",
   "keywords": [
     "email",

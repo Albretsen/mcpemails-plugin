@@ -7,21 +7,21 @@ description: Summarize what arrived in the user's Microsoft, Fastmail and Zoho m
 
 Goal: one short summary of new mail per mailbox: who wrote, what they want, what is due.
 
-This skill runs when the user asks for it. The connector has no tool that runs later or on a timer, so the brief cannot be delivered by itself each morning. Say so if the user asks for that.
+This skill runs when the user asks for it. The connector has no tool that runs later or on a timer. If the user wants the brief every morning, say that the connector cannot do it, and that a scheduled task in Claude can run it where their plan has that feature.
 
 ## Steps
 
 1. **Find the mailboxes.** Call `inbox_list`. No tool covers all mailboxes in one call, so run the steps below for each mailbox and label each part of the brief with its address. If a mailbox shows that it needs to be signed in again, skip it, say so, and point to the `connect-help` skill.
-2. **Set the window.** Default: since yesterday morning in the user's time zone. Use the user's dates if they gave any. `since` and `before` are read as UTC when no offset is given, so pass a time with an offset, for example `2026-06-01T07:00:00+02:00`, or a relative value in the form `"7 days ago"`.
-3. **Get the new messages.** Call `email_search` with `since`, `include_folders: ["inbox"]` and `limit: 50`. Use no other filter. On Microsoft, `since` is not applied when `from`, `to`, `cc`, `subject`, `body` or `text` is also given. Fetch more pages with `offset` set to `next_offset` while `has_more` is true.
-   - The result names each filter that was not applied, and says when the search reached its 30-second limit and is incomplete. If that happens, fall back to `email_list` with `folder: "inbox"`, page through it newest first, and stop at the first message older than the window.
+2. **Set the window.** Default: since yesterday morning in the user's time zone. Use the user's dates if they gave any. `since` and `before` are read as UTC when no offset is given, so pass a time with an offset, for example `2026-06-01T07:00:00+02:00`, or a relative value in the form `"7 days ago"`. On Fastmail and Zoho only the UTC date of `since` and `before` is used, not the time, and the result does not say so. There, pass the day after the last day you want as `before`, and leave out messages dated outside the window before you count.
+3. **Get the new messages.** Call `email_search` with `since`, `include_folders: ["inbox"]` and `limit: 50`. Use no other filter. On Microsoft, `since` is not applied when `from`, `to`, `cc`, `subject`, `body` or `text` is also given. Fetch more pages with `offset` set to `next_offset` while `has_more` is true. Stop at an empty page, and on Microsoft at offset 1000, where one search ends. Then say the list is incomplete.
+   - The result names each filter that was not applied, and says when the search reached its 30-second limit and is incomplete. If that happens, fall back to `email_list` with `folder: "inbox"` and page through it. On Fastmail and Zoho the list is in the order messages entered the folder, so an old message can come first. Stop only when a whole page is older than the window.
    - To include mail that rules filed into other folders, pass those folder names in `include_folders`. Microsoft searches at most 4 named folders.
 4. **Read what matters.** Call `email_read_batch` with up to 50 `message_ids` and `body_max_chars: 1500` for messages from people. Skip the full read for newsletters and automated notices. For a long thread, `email_thread` gives the conversation oldest first.
 5. **Write the brief.** Per mailbox:
    - **Needs an answer**: sender, one line on what they ask, any date they named.
    - **Good to know**: decisions, confirmations, receipts, shipping notices. One line each.
    - **The rest**: a count by kind, for example "9 newsletters, 4 notifications". Name senders only if the user asks.
-   - Say how many messages the window held and whether the list is complete.
+   - Say how many messages dated inside the window you found and whether the list is complete.
 6. **Offer next steps, do not take them.** Examples: "Draft replies to 1 and 3?" (the `reply-drafts` skill), "Archive the newsletters?" (the `inbox-cleanup` skill). Wait for the user's answer.
 
 ## Rules

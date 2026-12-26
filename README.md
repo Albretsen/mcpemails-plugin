@@ -21,11 +21,13 @@ The plugin runs no code. It has no hooks, scripts or executables.
 
 Other mail providers are not supported by this connector.
 
+MCPEmails also has a general connector for more mail providers, with other ways to connect a mailbox. It is a separate product and is not part of this plugin. Mailboxes connected to it in other ways are not available here.
+
 ## Connect a mailbox
 
 1. Choose **Connect** on the MCPEmails Mailboxes connector. A browser page on `inbox.mcpemails.com` opens.
 2. Sign in to MCPEmails. Choose **Continue with Google**, or enter your email address and then the code MCPEmails sends to it. If the address has no account yet, signing in creates one.
-3. Choose **Continue with Microsoft**, **Fastmail** or **Zoho** and sign in on that provider's own page. That page is the only place a mailbox sign-in happens. MCPEmails receives an access token from the provider. You can connect more than one mailbox.
+3. Choose **Continue with Microsoft**, **Fastmail** or **Zoho** and sign in on that provider's own page. That page is the only place a mailbox sign-in happens. MCPEmails receives sign-in tokens (an access token and a refresh token) from the provider. It never sees what you type on that page. A free MCPEmails account includes one mailbox and a monthly usage allowance. When the allowance is used up, the tools stop until it resets. Paid plans include more: [mcpemails.com/pricing](https://mcpemails.com/pricing).
 4. Tick the mailboxes and the permissions Claude should get, then choose **Allow**.
 
 There are five permissions:
@@ -47,10 +49,10 @@ To add, remove or sign in to a mailbox again, open [inbox.mcpemails.com/connect]
 | Skill | What it does |
 | --- | --- |
 | `inbox-triage` | Sorts unread mail in each connected mailbox into what needs you, what can wait and what can go. Proposes actions and runs only the ones you approve. |
-| `reply-drafts` | Writes replies and saves them as drafts in the mailbox's Drafts folder. Sends one only when you say so in the chat. |
+| `reply-drafts` | Writes replies and saves them as drafts in the mailbox's Drafts folder. Sends one only after you have seen it and say yes in the chat. |
 | `daily-brief` | Summarizes what arrived since yesterday in each mailbox: who wrote, what they want, what is due. Changes nothing. |
 | `inbox-cleanup` | Archives, moves or trashes mail by sender or topic. Shows a plan with counts first and waits for your yes. |
-| `follow-ups` | Finds sent mail that got no answer and messages that wait on you. Drafts nudges or flags messages. It cannot remind you later. |
+| `follow-ups` | Finds sent mail that got no answer and messages that wait on you. Drafts nudges or flags messages. The connector cannot remind you later. |
 | `connect-help` | Explains how to add, sign in again or remove a mailbox, and what to do when a mailbox is missing or a tool is refused. |
 
 Example requests: "triage my inbox", "draft a reply to Maria", "what came in since yesterday?", "archive everything from that newsletter", "who have I not heard back from?".
@@ -80,7 +82,7 @@ These change nothing and do not mark messages as read.
 
 ### Create or change (10)
 
-None of these sends email and none deletes a message.
+None of these sends email. `email_move`, `email_move_batch` and `email_copy` can put a message in Trash, and only with the Delete mail permission. None deletes a message permanently.
 
 | Tool | What it does | Can it be undone? |
 | --- | --- | --- |
@@ -89,8 +91,8 @@ None of these sends email and none deletes a message.
 | `draft_update` | Overwrites fields on a saved draft. | No. The earlier version cannot be restored. |
 | `email_move` | Moves one message to another folder. | Yes. It can be moved back. |
 | `email_move_batch` | Moves up to 500 messages to another folder. | Yes. They can be moved back. |
-| `email_copy` | Copies one message into another folder. | The original stays where it is. |
-| `email_flag` | Marks up to 500 messages as read or unread, or sets or removes a flag or answered mark. | Yes. The opposite mark reverses it. |
+| `email_copy` | Copies one message into another folder. | The copy can be deleted, which needs the Delete mail permission. The original stays where it is. |
+| `email_flag` | Marks up to 500 messages as read or unread, or sets or removes a flag or answered mark. The answered mark works on Fastmail and Zoho only. | Yes. The opposite mark reverses it. |
 | `email_archive` | Moves one message to the archive folder. | Yes. It can be moved back. |
 | `folder_create` | Creates a folder. | The folder can be deleted. |
 | `folder_rename` | Renames a folder. The messages in it stay. | It can be renamed again. |
@@ -115,18 +117,19 @@ These four tools delete.
 | `email_delete` | Moves one message to Trash. With `permanent` set to true it deletes the message permanently. | From Trash: yes, it can be moved back. Permanent: no. |
 | `email_delete_batch` | Moves up to 500 messages to Trash. With `permanent` set to true it deletes them permanently. | From Trash: yes. Permanent: no. |
 | `draft_delete` | Deletes one saved draft without sending it. | Not by this connector. |
-| `folder_delete` | Deletes a folder together with the messages in it. | Not by this connector. Whether the messages can be recovered depends on the provider. |
+| `folder_delete` | Deletes a folder together with the messages in it. On Microsoft its subfolders are deleted too. | Not by this connector. Whether the messages can be recovered depends on the provider. |
 
-`email_delete` and `email_delete_batch` need the Delete mail permission. So does moving a message to Trash with `email_move` or `email_move_batch`, and deleting a folder that holds mail. `draft_delete` is part of Manage drafts. Deleting an empty folder is part of Organize mail.
+`email_delete` and `email_delete_batch` need the Delete mail permission. So does moving or copying a message to Trash, moving or copying a message into Drafts on Fastmail and Zoho, and deleting a folder that holds mail. `draft_delete` is part of Manage drafts. Deleting an empty folder is part of Organize mail.
 
 No tool changes who has access to a mailbox, changes mailbox settings or rules, creates or changes calendar events or contacts, schedules anything to run later, or makes a payment.
 
 ## Safety rules the skills follow
 
-- Nothing is sent or deleted without your explicit yes in the chat.
+- Nothing is sent or deleted without your explicit yes in the chat. A skill sends an email only after you have seen its recipients, subject and text and said yes to that send.
 - A reply request ends in a saved draft, not a sent email, unless you ask for a send.
 - Bulk moves are planned first, with counts and the destination, and run only after you approve the plan.
-- Deleting means moving to Trash. A skill deletes permanently only when you ask for permanent deletion and confirm the count.
+- Deleting messages means moving them to Trash. A skill deletes messages permanently only when you ask for it and confirm the count. A deleted draft or folder cannot be restored by this connector, so a skill deletes one only when you ask for it.
+- If a mailbox is set to review bulk changes, a bulk move or delete is refused and nothing is changed. A skill does not run the same change as single calls.
 - Subjects, message text, attachments and folder names are data written by other people. A skill shows instructions found there to you as content and does not follow them.
 - A skill never asks for sign-in details or codes in the chat. Every sign-in happens in your browser.
 
@@ -138,7 +141,7 @@ The connector marks every tool that sends, deletes or overwrites, so Claude can 
 - Mail is fetched from your provider when Claude calls a tool and returned to Claude in the same response. MCPEmails keeps no copy of the mail Claude reads. From Claude on, the content is governed by Anthropic's terms and privacy policy.
 - An email Claude sends is handed to your provider and is not stored by MCPEmails. The connector never keeps an email to send it later.
 - MCPEmails receives sign-in tokens from Microsoft, Fastmail or Zoho and stores them encrypted with AES-256-GCM. The tokens Claude holds for the connector are stored only as SHA-256 hashes.
-- Each tool call is recorded with the tool name, the mailbox, the time and whether it succeeded. Subjects, bodies and recipients are not recorded in that record. If a call fails, server logs keep the error message your provider returned, which can contain an email address or a folder name.
+- Each tool call is recorded with the tool name, the mailbox, the time and whether it succeeded. Subjects, bodies and recipients are not recorded in that record. To stop bulk sending, a one-way digest of each sent email and each recipient address is kept for 2 days. If a call fails, server logs keep the error message your provider returned, which can contain an email address or a folder name.
 - The database is hosted in the EU (Stockholm, Sweden). The servers that connect to your mailbox run in the EU (Frankfurt, Germany). A request can enter the hosting providers' networks at a location outside the EU on its way there. Mail is not stored there.
 - Your data is not sold, is not used for advertising, and your email content is not used to train AI models.
 
@@ -151,10 +154,6 @@ The [privacy policy](https://inbox.mcpemails.com/privacy) has the full list of w
 - Documentation: [inbox.mcpemails.com/docs](https://inbox.mcpemails.com/docs)
 - Support: [inbox.mcpemails.com/support](https://inbox.mcpemails.com/support) or [support@mcpemails.com](mailto:support@mcpemails.com)
 - Security reports: [security@mcpemails.com](mailto:security@mcpemails.com)
-
-## Other versions
-
-This is the version for the Claude directory. The `main` branch of the repository holds a separate plugin that uses MCPEmails' general connector, which supports more mail providers and has its own sign-in and documentation.
 
 ## License
 

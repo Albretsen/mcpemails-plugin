@@ -1,6 +1,6 @@
 ---
 name: reply-drafts
-description: Write a reply or a new email and save it as a draft in the mailbox through MCPEmails Mailboxes. Use when the user asks to answer, reply to, respond to or write an email. The default result is a saved draft. An email is sent only after the user says yes to that send in the chat.
+description: Write a reply or a new email and save it as a draft in a Microsoft, Fastmail or Zoho mailbox connected through MCPEmails Mailboxes. Use when the user asks to answer or write an email in one of those mailboxes. The default result is a saved draft. An email is sent only after the user has seen it and says yes to that send in the chat.
 ---
 
 # Reply drafts
@@ -13,7 +13,7 @@ Goal: a draft in the Drafts folder of the right mailbox that the user can check,
 2. **Read the conversation.** Call `email_thread` with the `message_id`. If the result has `partial: true`, say that earlier messages may be missing. For a long message use `email_read` and continue with `body_offset` while `body_truncated` is true.
 3. **Match the user's way of writing, if asked.** Call `email_list` with `folder: "sent"` and `limit: 10`, then `email_read_batch` on a few of those ids. Copy the greeting, length and sign-off. Do not copy content.
 4. **Write the reply.** Answer what was asked. Keep to facts the user gave you or that are in the thread. Do not invent dates, prices or promises. Mark anything you are unsure of and ask.
-5. **Save the draft.** Call `draft_reply` with `message_id` and `body`. Set `reply_all: true` only when the user wants everyone on the thread to get it. The original is quoted below the text. The mailbox's saved signature is added unless you pass `include_signature: false`, so do not type a signature into `body` when the mailbox has one. For a new email that answers nothing, call `draft_create` with `to`, `subject` and `body`.
+5. **Save the draft.** Call `draft_reply` with `message_id` and `body`. Use the `message_id` of the newest message from the other person, not one the user sent. A reply to the user's own message is addressed to the user. If the user's own message is the only one, pass `reply_all: true`, which addresses the original To and Cc. Otherwise set `reply_all: true` only when the user wants everyone on the thread to get it. Check the recipients in the result and correct them with `draft_update` and `to` if they are wrong. The original is quoted below the text. The mailbox's saved signature is added unless you pass `include_signature: false`, so do not type a signature into `body` when the mailbox has one. For a new email that answers nothing, call `draft_create` with `to`, `subject` and `body`.
 6. **Show it.** Print the recipients, the subject and the full text in the chat. Say that the draft is in the Drafts folder of that mailbox and that nothing was sent.
 7. **Change it on request.** Call `draft_update` with `draft_id` and only the fields that change. The earlier version cannot be restored. On Fastmail and Zoho the draft gets a new id in the result and the old id stops working. Use the new id from then on.
 
@@ -23,9 +23,9 @@ Pass `attachments` to `draft_reply`, `draft_create` or `draft_update`. To attach
 
 ## Sending
 
-Send only when the user says yes to that send in the chat, after seeing the recipients and the text.
+Send only when the user says yes to that send in the chat, after seeing the recipients, the subject and the text.
 
-1. Repeat the recipients and the subject, and ask for a yes.
+1. Repeat the recipients and the subject, show the text if it changed since the user saw it, and ask for a yes.
 2. Call `draft_send` with the `draft_id`. Pass an `idempotency_key` so a retry does not send twice.
 3. A sent email cannot be recalled. Say so before the send if the user seems unsure.
 4. If the result is unclear, for example after a lost connection, call `send_status` with the `idempotency_key` or the `send_id` before you try again.
@@ -38,7 +38,7 @@ If a send is refused:
 
 ## Rules
 
-- The default is a saved draft. Never call `draft_send`, `email_send`, `email_reply` or `email_forward` without the user's explicit yes in the chat for that email.
+- The default is a saved draft. Never call `draft_send`, `email_send`, `email_reply` or `email_forward` without the user's explicit yes in the chat for that email, given after they saw its recipients, subject and text. Pass an `idempotency_key` on every send.
 - A yes covers one email. Ask again for the next one.
 - `draft_reply` and `draft_create` make another draft on every call. To change a draft, use `draft_update`. Do not create a second one.
 - Delete a draft with `draft_delete` only when the user asks. It cannot be restored through this connector.

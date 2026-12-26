@@ -13,8 +13,10 @@ The connector has no tool that searches and moves in one call, and none that uns
 
 1. **Pick the mailbox.** Call `inbox_list`. Work in one mailbox at a time. If several are connected and the user named none, ask which one.
 2. **Find candidates.** If the user named senders or topics, go to step 3. Otherwise call `email_list` with `folder: "inbox"` and `limit: 100`, page with `offset` set to `next_offset`, and group what you see by sender. Suggest the groups with the most messages. Say how many messages you looked at.
-3. **Collect the ids for each group.** Call `email_search` with `include_folders: ["inbox"]`, `limit: 100` and the filter for the group, such as `from`. Always pass `include_folders`: without it Microsoft searches all folders except trash, which includes sent mail. Page with `offset` until `has_more` is false. Collect every id before you move anything, because moving messages shifts the pages.
-   - On Microsoft, `since`, `before`, `unread`, `flagged` and `has_attachment` are not applied together with `from`, `to`, `cc`, `subject`, `body` or `text`. The result names each filter that was not applied. Then filter by the date and read status in the results yourself.
+3. **Collect the ids for each group.** Call `email_search` with `include_folders: ["inbox"]`, `limit: 100` and the filter for the group, such as `from`. Always pass `include_folders`: without it Microsoft searches all folders except trash, which includes sent mail. Page with `offset` set to `next_offset` while `has_more` is true, and stop at an empty page. Collect every id before you move anything, because moving messages shifts the pages.
+   - On Microsoft one search reaches at most 1,000 messages. Stop at offset 1000 and say in the plan that the count is a minimum. After the approved run, search again, show the new count and ask before the next round.
+   - On Microsoft, `since`, `before`, `unread`, `flagged` and `has_attachment` are not applied together with `from`, `to`, `cc`, `subject`, `body` or `text`. Fastmail and Zoho never apply `has_attachment`. The result names each filter that was not applied. Then filter by the date, read status and attachment mark in the results yourself.
+   - Results do not show flags. Before the plan, call `email_search` once with `flagged: true`, `include_folders: ["inbox"]`, `limit: 100` and no other filter, and compare the ids with your groups. For people the user wrote to recently, call `email_search` with `to` set to the group's sender and `include_folders: ["sent"]`, and look at the dates. Name every match in the plan or leave it out of the group.
    - If the result says the search reached its 30-second limit, the list is incomplete. Say so in the plan.
 4. **Show the plan and wait.** One line per group: what it matches, how many messages, where they go. Example: "1. 212 from news@example.com to Archive. 2. 48 receipts from shop@example.com to the folder Receipts (new). 3. 95 promotions older than one year to Trash." Ask which lines to run. Run nothing before the user answers.
 5. **Create folders if needed.** Call `folder_list` to see what exists, then `folder_create` with `name`. If a folder with that name exists, its id is returned and nothing is created.
@@ -33,13 +35,13 @@ The connector has no tool that searches and moves in one call, and none that uns
 
 ## Provider differences
 
-- On Fastmail and Zoho, moved messages get new ids. To move something back, search or list the destination folder again to get the current ids.
+- On Fastmail and Zoho, moved messages get new ids. The result of a move or delete gives the new id of each message. Keep these ids for an undo. If a message has no new id in the result, find it in the destination folder first.
 - On Fastmail and Zoho, `email_search` covers the inbox only unless `include_folders` is given. `"*"` means all folders except trash and spam.
-- If a mailbox is set to review bulk changes first, `email_move_batch` and `email_delete_batch` are refused and nothing is changed. Tell the user. Offer to run the messages one at a time with `email_move`, `email_archive` or `email_delete`, and say how many calls that is.
+- If a mailbox is set to review bulk changes first, `email_move_batch` and `email_delete_batch` are refused and nothing is changed. Tell the user that this mailbox reviews bulk changes and that this connector cannot give that review. The user makes the change in the mail app, or the mailbox owner changes the setting in MCPEmails. Do not run the group as single calls.
 
 ## Undo
 
-Moved and archived messages go back with `email_move_batch` and `destination_folder_id: "inbox"`. Messages in Trash can be moved back the same way. A permanent delete and a deleted folder cannot be undone.
+Moved and archived messages go back with `email_move_batch` and `destination_folder_id: "inbox"`. Messages in Trash can be moved back the same way. This connector cannot undo a permanent delete or a deleted folder. Whether the provider can recover the messages depends on the provider.
 
 ## Rules
 
